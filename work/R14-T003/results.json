@@ -1,0 +1,456 @@
+{
+  "task": "R14-T003",
+  "item": "plugins/ant",
+  "tool_versions": {
+    "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "git_branch": "R14-T003"
+  },
+  "native_checks": {
+    "zsh_n_plugin": {
+      "command": "zsh -n plugins/ant/ant.plugin.zsh",
+      "exit_status": 0,
+      "stderr": ""
+    },
+    "zsh_n_comp": {
+      "command": "zsh -n plugins/ant/_ant",
+      "exit_status": 0,
+      "stderr": ""
+    },
+    "zsh_n_test": {
+      "command": "zsh -n plugins/ant/tests/ant.test.zsh",
+      "exit_status": 0,
+      "stderr": ""
+    },
+    "fixture_suite": {
+      "command": "zsh -df plugins/ant/tests/ant.test.zsh",
+      "exit_status": 0,
+      "tests_count": 6,
+      "failures_count": 0,
+      "stdout": "PASS: plugin sets default ANT_ARGS when unset and registers _comps[ant]=_ant\nPASS: plugin preserves pre-existing ANT_ARGS\nPASS: missing build.xml skips ant invocation, creates no .ant_targets and preserves unrelated.txt\nPASS: first completion generates .ant_targets via ant -p and passes targets separately to compadd\nPASS: cached .ant_targets completes targets without re-running ant -p\nPASS: failed ant -p returns non-zero and does not overwrite existing .ant_targets\n6 tests, 0 failures\n",
+      "stderr": ""
+    }
+  },
+  "contract_cases": [
+    {
+      "name": "init_sets_default_ant_args_and_preserves_unrelated",
+      "kind": "ordinary_success",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "initial_files": [
+          "unrelated.txt"
+        ],
+        "include_ant_stub": true,
+        "ant_exit_code": 0,
+        "pre_env_lines": [
+          "unset ANT_ARGS"
+        ],
+        "action_lines": []
+      },
+      "expected": {
+        "exit_status": 0,
+        "calls": [],
+        "compadd": [],
+        "files_after": {
+          "unrelated.txt": "keep\n"
+        },
+        "shell_after": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": "",
+        "calls": [],
+        "compadd": [],
+        "before_files": {
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          "unrelated.txt": "keep\n"
+        },
+        "before_shell": {
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        },
+        "after_shell": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      }
+    },
+    {
+      "name": "init_preserves_existing_ant_args",
+      "kind": "ordinary_success",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "initial_files": [
+          "unrelated.txt"
+        ],
+        "include_ant_stub": true,
+        "ant_exit_code": 0,
+        "pre_env_lines": [
+          "export ANT_ARGS=\"-quiet\""
+        ],
+        "action_lines": []
+      },
+      "expected": {
+        "exit_status": 0,
+        "calls": [],
+        "compadd": [],
+        "files_after": {
+          "unrelated.txt": "keep\n"
+        },
+        "shell_after": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-quiet",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": "",
+        "calls": [],
+        "compadd": [],
+        "before_files": {
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          "unrelated.txt": "keep\n"
+        },
+        "before_shell": {
+          "ANT_ARGS": "-quiet",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        },
+        "after_shell": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-quiet",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      }
+    },
+    {
+      "name": "completion_generates_ant_targets_and_preserves_unrelated",
+      "kind": "ordinary_success",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "initial_files": [
+          "build.xml",
+          "unrelated.txt"
+        ],
+        "include_ant_stub": true,
+        "ant_exit_code": 0,
+        "pre_env_lines": [
+          "unset ANT_ARGS"
+        ],
+        "action_lines": [
+          "_ant"
+        ]
+      },
+      "expected": {
+        "exit_status": 0,
+        "calls": [
+          {
+            "cmd": "ant",
+            "argv": [
+              "-p"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "compadd": [
+          "compile",
+          "test",
+          "package"
+        ],
+        "files_after": {
+          ".ant_targets": "compile\ntest\npackage\n",
+          "build.xml": "<project/>\n",
+          "unrelated.txt": "keep\n"
+        },
+        "shell_after": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": "",
+        "calls": [
+          {
+            "cmd": "ant",
+            "argv": [
+              "-p"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "compadd": [
+          "compile",
+          "test",
+          "package"
+        ],
+        "before_files": {
+          "build.xml": "<project/>\n",
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          ".ant_targets": "compile\ntest\npackage\n",
+          "build.xml": "<project/>\n",
+          "unrelated.txt": "keep\n"
+        },
+        "before_shell": {
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        },
+        "after_shell": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      }
+    },
+    {
+      "name": "completion_uses_cached_ant_targets_without_running_ant",
+      "kind": "ordinary_success",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "initial_files": [
+          "build.xml",
+          ".ant_targets",
+          "unrelated.txt"
+        ],
+        "include_ant_stub": true,
+        "ant_exit_code": 0,
+        "pre_env_lines": [
+          "unset ANT_ARGS"
+        ],
+        "action_lines": [
+          "_ant"
+        ]
+      },
+      "expected": {
+        "exit_status": 0,
+        "calls": [],
+        "compadd": [
+          "compile",
+          "test"
+        ],
+        "files_after": {
+          ".ant_targets": "compile\ntest\n",
+          "build.xml": "<project/>\n",
+          "unrelated.txt": "keep\n"
+        },
+        "shell_after": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": "",
+        "calls": [],
+        "compadd": [
+          "compile",
+          "test"
+        ],
+        "before_files": {
+          ".ant_targets": "compile\ntest\n",
+          "build.xml": "<project/>\n",
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          ".ant_targets": "compile\ntest\n",
+          "build.xml": "<project/>\n",
+          "unrelated.txt": "keep\n"
+        },
+        "before_shell": {
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        },
+        "after_shell": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      }
+    },
+    {
+      "name": "missing_build_xml_skips_ant_and_creates_no_cache",
+      "kind": "empty_missing_state",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "initial_files": [
+          "unrelated.txt"
+        ],
+        "include_ant_stub": true,
+        "ant_exit_code": 0,
+        "pre_env_lines": [
+          "unset ANT_ARGS"
+        ],
+        "action_lines": [
+          "_ant"
+        ]
+      },
+      "expected": {
+        "exit_status": 0,
+        "calls": [],
+        "compadd": [],
+        "files_after": {
+          "unrelated.txt": "keep\n"
+        },
+        "shell_after": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": "",
+        "calls": [],
+        "compadd": [],
+        "before_files": {
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          "unrelated.txt": "keep\n"
+        },
+        "before_shell": {
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        },
+        "after_shell": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      }
+    },
+    {
+      "name": "failed_ant_p_preserves_existing_cache_and_exits_nonzero",
+      "kind": "empty_missing_state",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "initial_files": [
+          "build.xml",
+          ".ant_targets",
+          "unrelated.txt"
+        ],
+        "include_ant_stub": true,
+        "ant_exit_code": 1,
+        "pre_env_lines": [
+          "unset ANT_ARGS"
+        ],
+        "action_lines": [
+          "_ant"
+        ]
+      },
+      "expected": {
+        "exit_status": 1,
+        "calls": [
+          {
+            "cmd": "ant",
+            "argv": [
+              "-p"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "compadd": [],
+        "files_after": {
+          ".ant_targets": "old_target\n",
+          "build.xml": "<project/>\n",
+          "unrelated.txt": "keep\n"
+        },
+        "shell_after": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      },
+      "actual": {
+        "exit_status": 1,
+        "stdout": "",
+        "stderr": "Buildfile: build.xml failed\n",
+        "calls": [
+          {
+            "cmd": "ant",
+            "argv": [
+              "-p"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "compadd": [],
+        "before_files": {
+          ".ant_targets": "old_target\n",
+          "build.xml": "<project/>\n",
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          ".ant_targets": "old_target\n",
+          "build.xml": "<project/>\n",
+          "unrelated.txt": "keep\n"
+        },
+        "before_shell": {
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        },
+        "after_shell": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "ANT_ARGS": "-logger org.apache.tools.ant.listener.AnsiColorLogger",
+          "COMP_ANT": "_ant",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      }
+    }
+  ],
+  "repo_tracked_state_unchanged": true,
+  "overall_passed": true
+}

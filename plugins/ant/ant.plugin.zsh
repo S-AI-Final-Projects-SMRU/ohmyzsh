@@ -1,2 +1,2 @@
 # Default to colored output
-export ANT_ARGS='-logger org.apache.tools.ant.listener.AnsiColorLogger'
+export ANT_ARGS="${ANT_ARGS:--logger org.apache.tools.ant.listener.AnsiColorLogger}"
