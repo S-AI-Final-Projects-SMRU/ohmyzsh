@@ -1,0 +1,43 @@
+[
+  {
+    "name": "ba_maps_to_autoremove",
+    "command": "ba",
+    "expected_exit_status": 0,
+    "expected_argv": [
+      "autoremove"
+    ],
+    "expected_stderr": ""
+  },
+  {
+    "name": "bcfg_maps_to_config",
+    "command": "bcfg",
+    "expected_exit_status": 0,
+    "expected_argv": [
+      "config"
+    ],
+    "expected_stderr": ""
+  },
+  {
+    "name": "bci_failure_preserves_cask_argument_and_status",
+    "command": "bci --verbose \"not a real cask\"",
+    "expected_exit_status": 1,
+    "expected_argv": [
+      "info",
+      "--cask",
+      "--verbose",
+      "not a real cask"
+    ],
+    "expected_stderr": "Error: Cask 'not a real cask' is unavailable."
+  },
+  {
+    "name": "bci_corrected_token_succeeds",
+    "command": "bci firefox",
+    "expected_exit_status": 0,
+    "expected_argv": [
+      "info",
+      "--cask",
+      "firefox"
+    ],
+    "expected_stderr": ""
+  }
+]

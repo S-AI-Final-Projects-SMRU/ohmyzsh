@@ -1,0 +1,205 @@
+{
+  "task": "R14-T008",
+  "item": "plugins/brew",
+  "tool_versions": {
+    "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "native_checks": {
+    "plugin_syntax": {
+      "command": "zsh -n plugins/brew/brew.plugin.zsh",
+      "exit_status": 0,
+      "stderr": ""
+    },
+    "fixture_syntax": {
+      "command": "zsh -n plugins/brew/tests/brew.test.zsh",
+      "exit_status": 0,
+      "stderr": ""
+    },
+    "fixture_suite": {
+      "command": "zsh -df plugins/brew/tests/brew.test.zsh",
+      "exit_status": 0,
+      "tests": 4,
+      "failures": 0,
+      "stdout": "CASE: ba_maps_to_autoremove | exit=0\nARGV: autoremove\nSTATE: before:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir\nSTATE: before:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew\nSTATE: before:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin\nSTATE: after:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir\nSTATE: after:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew\nSTATE: after:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin\nSTDERR: \nPASS: ba_maps_to_autoremove | exit=0 | argc=1\nargv=autoremove\nCASE: bcfg_maps_to_config | exit=0\nARGV: config\nSTATE: before:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir\nSTATE: before:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew\nSTATE: before:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin\nSTATE: after:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir\nSTATE: after:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew\nSTATE: after:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin\nSTDERR: \nPASS: bcfg_maps_to_config | exit=0 | argc=1\nargv=config\nCASE: bci_failure_preserves_cask_argument_and_status | exit=1\nARGV: info\nARGV: --cask\nARGV: --verbose\nARGV: not a real cask\nSTATE: before:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir\nSTATE: before:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew\nSTATE: before:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin\nSTATE: after:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir\nSTATE: after:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew\nSTATE: after:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin\nSTDERR: Error: Cask 'not a real cask' is unavailable.\nPASS: bci_failure_preserves_cask_argument_and_status | exit=1 | argc=4\nargv=info\nargv=--cask\nargv=--verbose\nargv=not a real cask\nCASE: bci_corrected_token_succeeds | exit=0\nARGV: info\nARGV: --cask\nARGV: firefox\nSTATE: before:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir\nSTATE: before:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew\nSTATE: before:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin\nSTATE: after:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir\nSTATE: after:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew\nSTATE: after:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin\nSTDERR: \nPASS: bci_corrected_token_succeeds | exit=0 | argc=3\nargv=info\nargv=--cask\nargv=firefox\n4 tests, 0 failures\n",
+      "stderr": ""
+    }
+  },
+  "inputs": [
+    {
+      "name": "ba_maps_to_autoremove",
+      "command": "ba",
+      "expected_exit_status": 0,
+      "expected_argv": [
+        "autoremove"
+      ],
+      "expected_stderr": ""
+    },
+    {
+      "name": "bcfg_maps_to_config",
+      "command": "bcfg",
+      "expected_exit_status": 0,
+      "expected_argv": [
+        "config"
+      ],
+      "expected_stderr": ""
+    },
+    {
+      "name": "bci_failure_preserves_cask_argument_and_status",
+      "command": "bci --verbose \"not a real cask\"",
+      "expected_exit_status": 1,
+      "expected_argv": [
+        "info",
+        "--cask",
+        "--verbose",
+        "not a real cask"
+      ],
+      "expected_stderr": "Error: Cask 'not a real cask' is unavailable."
+    },
+    {
+      "name": "bci_corrected_token_succeeds",
+      "command": "bci firefox",
+      "expected_exit_status": 0,
+      "expected_argv": [
+        "info",
+        "--cask",
+        "firefox"
+      ],
+      "expected_stderr": ""
+    }
+  ],
+  "contract_cases": [
+    {
+      "name": "ba_maps_to_autoremove",
+      "input_command": "ba",
+      "expected": {
+        "exit_status": 0,
+        "argv": [
+          "autoremove"
+        ],
+        "stderr": "",
+        "shell_state": "ZDOTDIR, HOMEBREW_PREFIX, and PATH remain unchanged"
+      },
+      "actual": {
+        "name": "ba_maps_to_autoremove",
+        "exit_status": 0,
+        "argv": [
+          "autoremove"
+        ],
+        "shell_state": [
+          "before:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir",
+          "before:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew",
+          "before:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin",
+          "after:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir",
+          "after:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew",
+          "after:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin"
+        ],
+        "stderr": "",
+        "shell_state_unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "name": "bcfg_maps_to_config",
+      "input_command": "bcfg",
+      "expected": {
+        "exit_status": 0,
+        "argv": [
+          "config"
+        ],
+        "stderr": "",
+        "shell_state": "ZDOTDIR, HOMEBREW_PREFIX, and PATH remain unchanged"
+      },
+      "actual": {
+        "name": "bcfg_maps_to_config",
+        "exit_status": 0,
+        "argv": [
+          "config"
+        ],
+        "shell_state": [
+          "before:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir",
+          "before:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew",
+          "before:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin",
+          "after:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir",
+          "after:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew",
+          "after:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin"
+        ],
+        "stderr": "",
+        "shell_state_unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "name": "bci_failure_preserves_cask_argument_and_status",
+      "input_command": "bci --verbose \"not a real cask\"",
+      "expected": {
+        "exit_status": 1,
+        "argv": [
+          "info",
+          "--cask",
+          "--verbose",
+          "not a real cask"
+        ],
+        "stderr": "Error: Cask 'not a real cask' is unavailable.",
+        "shell_state": "ZDOTDIR, HOMEBREW_PREFIX, and PATH remain unchanged"
+      },
+      "actual": {
+        "name": "bci_failure_preserves_cask_argument_and_status",
+        "exit_status": 1,
+        "argv": [
+          "info",
+          "--cask",
+          "--verbose",
+          "not a real cask"
+        ],
+        "shell_state": [
+          "before:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir",
+          "before:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew",
+          "before:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin",
+          "after:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir",
+          "after:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew",
+          "after:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin"
+        ],
+        "stderr": "Error: Cask 'not a real cask' is unavailable.",
+        "shell_state_unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "name": "bci_corrected_token_succeeds",
+      "input_command": "bci firefox",
+      "expected": {
+        "exit_status": 0,
+        "argv": [
+          "info",
+          "--cask",
+          "firefox"
+        ],
+        "stderr": "",
+        "shell_state": "ZDOTDIR, HOMEBREW_PREFIX, and PATH remain unchanged"
+      },
+      "actual": {
+        "name": "bci_corrected_token_succeeds",
+        "exit_status": 0,
+        "argv": [
+          "info",
+          "--cask",
+          "firefox"
+        ],
+        "shell_state": [
+          "before:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir",
+          "before:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew",
+          "before:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin",
+          "after:ZDOTDIR=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/zdotdir",
+          "after:HOMEBREW_PREFIX=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/homebrew",
+          "after:PATH=/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tmp.3Pivg9ki3d/bin:/usr/bin:/bin"
+        ],
+        "stderr": "",
+        "shell_state_unchanged": true
+      },
+      "passed": true
+    }
+  ],
+  "repository_state_outside_evidence_unchanged": true,
+  "overall_passed": true
+}

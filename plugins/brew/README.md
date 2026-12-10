@@ -64,6 +64,14 @@ ensures the `bdr` alias runs without warnings.
 | `bup`    | `brew upgrade`                          | Upgrade outdated, unpinned brews.                                     |
 | `buz`    | `brew uninstall --zap`                  | Remove all files associated with a cask.                              |
 
+## Troubleshooting
+
+`bci` is an alias for `brew info --cask`; it forwards its arguments and preserves
+Homebrew's exit status. If it reports that a cask cannot be found, check the
+cask token with `brew search --cask <term>` and refresh Homebrew's metadata with
+`brew update` if needed. Then retry with the exact token, for example
+`bci firefox`.
+
 ## Completion
 
 This plugin configures paths with Homebrew's completion functions automatically, so you don't need to do it
