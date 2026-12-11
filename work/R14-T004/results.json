@@ -1,0 +1,146 @@
+{
+  "tool_versions": {
+    "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+    "python3": "3.14.7"
+  },
+  "native_check": {
+    "command": "zsh -n plugins/man/man.plugin.zsh",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "name": "preserves_quoted_path_and_wildcard_argument",
+      "kind": "ordinary_success",
+      "passed": true,
+      "input": {
+        "BUFFER": "'/tmp/Tool Folder/bin/tool' *wildcard",
+        "MAN_MODE": "success"
+      },
+      "expected": {
+        "calls": [
+          [
+            "/tmp/Tool Folder/bin/tool-*wildcard"
+          ],
+          [
+            "/tmp/Tool Folder/bin/tool",
+            "*wildcard"
+          ]
+        ],
+        "exit_status": 0,
+        "before_files": {
+          "alpha-wildcard.txt": "keep\n",
+          "beta-wildcard.txt": "keep\n",
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          "alpha-wildcard.txt": "keep\n",
+          "beta-wildcard.txt": "keep\n",
+          "unrelated.txt": "keep\n"
+        }
+      },
+      "actual": {
+        "calls": [
+          [
+            "/tmp/Tool Folder/bin/tool-*wildcard"
+          ],
+          [
+            "/tmp/Tool Folder/bin/tool",
+            "*wildcard"
+          ]
+        ],
+        "exit_status": 0,
+        "process_exit_status": 0,
+        "buffer": "man /tmp/Tool\\ Folder/bin/tool \\*wildcard",
+        "before_files": {
+          "alpha-wildcard.txt": "keep\n",
+          "beta-wildcard.txt": "keep\n",
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          "alpha-wildcard.txt": "keep\n",
+          "beta-wildcard.txt": "keep\n",
+          "unrelated.txt": "keep\n"
+        },
+        "shell_before": {
+          "UNRELATED_VAR": "keep-unrelated",
+          "BUFFER": "'/tmp/Tool Folder/bin/tool' *wildcard"
+        },
+        "shell_after": {
+          "UNRELATED_VAR": "keep-unrelated",
+          "BUFFER": "man /tmp/Tool\\ Folder/bin/tool \\*wildcard"
+        },
+        "stderr": ""
+      }
+    },
+    {
+      "name": "missing_page_falls_back_to_command_path",
+      "kind": "documented_failure_edge",
+      "passed": true,
+      "input": {
+        "BUFFER": "'/tmp/Tool Folder/bin/tool' *wildcard",
+        "MAN_MODE": "lookup_failure"
+      },
+      "expected": {
+        "calls": [
+          [
+            "/tmp/Tool Folder/bin/tool-*wildcard"
+          ],
+          [
+            "/tmp/Tool Folder/bin/tool"
+          ]
+        ],
+        "exit_status": 0,
+        "before_files": {
+          "alpha-wildcard.txt": "keep\n",
+          "beta-wildcard.txt": "keep\n",
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          "alpha-wildcard.txt": "keep\n",
+          "beta-wildcard.txt": "keep\n",
+          "unrelated.txt": "keep\n"
+        }
+      },
+      "actual": {
+        "calls": [
+          [
+            "/tmp/Tool Folder/bin/tool-*wildcard"
+          ],
+          [
+            "/tmp/Tool Folder/bin/tool"
+          ]
+        ],
+        "exit_status": 0,
+        "process_exit_status": 0,
+        "buffer": "man /tmp/Tool\\ Folder/bin/tool",
+        "before_files": {
+          "alpha-wildcard.txt": "keep\n",
+          "beta-wildcard.txt": "keep\n",
+          "unrelated.txt": "keep\n"
+        },
+        "after_files": {
+          "alpha-wildcard.txt": "keep\n",
+          "beta-wildcard.txt": "keep\n",
+          "unrelated.txt": "keep\n"
+        },
+        "shell_before": {
+          "UNRELATED_VAR": "keep-unrelated",
+          "BUFFER": "'/tmp/Tool Folder/bin/tool' *wildcard"
+        },
+        "shell_after": {
+          "UNRELATED_VAR": "keep-unrelated",
+          "BUFFER": "man /tmp/Tool\\ Folder/bin/tool"
+        },
+        "stderr": ""
+      }
+    }
+  ],
+  "tracked_repository_state": {
+    "before": "",
+    "after": "",
+    "unchanged_during_check_run": true
+  },
+  "overall_pass": true
+}
