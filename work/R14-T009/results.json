@@ -1,0 +1,242 @@
+{
+  "tool_versions": {
+    "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "native_check": {
+    "command": "zsh -n plugins/jfrog/jfrog.plugin.zsh",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "name": "both_command_names_generate_candidates_with_exact_argv",
+      "kind": "ordinary_success",
+      "passed": true,
+      "input": {
+        "stub_exit_status": 0,
+        "invocation": "aliases",
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/jfrog-check-3e35qrzt/working directory",
+        "completion_words": [
+          "jfrog",
+          "rt",
+          "upload",
+          "folder with space",
+          ""
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        }
+      },
+      "expected": {
+        "process_exit_status": 0,
+        "command_calls": [
+          {
+            "command": "jfrog",
+            "argv": [
+              "rt",
+              "upload",
+              "folder with space",
+              "--generate-bash-completion"
+            ],
+            "hack": "1",
+            "exit_status": 0
+          },
+          {
+            "command": "jf",
+            "argv": [
+              "rt",
+              "upload",
+              "folder with space",
+              "--generate-bash-completion"
+            ],
+            "hack": "1",
+            "exit_status": 0
+          }
+        ],
+        "compdefs": [
+          [
+            "_jfrog",
+            "jfrog"
+          ],
+          [
+            "_jfrog",
+            "jf"
+          ]
+        ],
+        "candidates": [
+          "upload target",
+          "deploy target",
+          "upload target",
+          "deploy target"
+        ],
+        "fallback_files_calls": [],
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "temporary_root_removed": true
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "completion_statuses": {
+          "FIRST_STATUS": 0,
+          "SECOND_STATUS": 0
+        },
+        "command_calls": [
+          {
+            "command": "jfrog",
+            "argv": [
+              "rt",
+              "upload",
+              "folder with space",
+              "--generate-bash-completion"
+            ],
+            "hack": "1",
+            "exit_status": 0
+          },
+          {
+            "command": "jf",
+            "argv": [
+              "rt",
+              "upload",
+              "folder with space",
+              "--generate-bash-completion"
+            ],
+            "hack": "1",
+            "exit_status": 0
+          }
+        ],
+        "compdefs": [
+          [
+            "_jfrog",
+            "jfrog"
+          ],
+          [
+            "_jfrog",
+            "jf"
+          ]
+        ],
+        "candidates": [
+          "upload target",
+          "deploy target",
+          "upload target",
+          "deploy target"
+        ],
+        "describe_labels": [
+          "values",
+          "values"
+        ],
+        "fallback_files_calls": [],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "temporary_root_removed": true,
+        "stdout": "__FIRST_STATUS__0\n__SECOND_STATUS__0\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "jfrog_cli_failure_falls_back_to_file_completion",
+      "kind": "command_failure_edge",
+      "passed": true,
+      "input": {
+        "stub_exit_status": 23,
+        "invocation": "failure",
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/jfrog-check-gg4nsu6j/working directory",
+        "completion_words": [
+          "jfrog",
+          "rt",
+          "upload",
+          "prefix"
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        }
+      },
+      "expected": {
+        "process_exit_status": 0,
+        "command_calls": [
+          {
+            "command": "jfrog",
+            "argv": [
+              "rt",
+              "upload",
+              "--generate-bash-completion"
+            ],
+            "hack": "1",
+            "exit_status": 23
+          }
+        ],
+        "compdefs": [
+          [
+            "_jfrog",
+            "jfrog"
+          ],
+          [
+            "_jfrog",
+            "jf"
+          ]
+        ],
+        "candidates": [],
+        "fallback_files_calls": [
+          "called"
+        ],
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "temporary_root_removed": true
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "completion_statuses": {
+          "COMPLETION_STATUS": 0
+        },
+        "command_calls": [
+          {
+            "command": "jfrog",
+            "argv": [
+              "rt",
+              "upload",
+              "--generate-bash-completion"
+            ],
+            "hack": "1",
+            "exit_status": 23
+          }
+        ],
+        "compdefs": [
+          [
+            "_jfrog",
+            "jfrog"
+          ],
+          [
+            "_jfrog",
+            "jf"
+          ]
+        ],
+        "candidates": [],
+        "describe_labels": [
+          "values"
+        ],
+        "fallback_files_calls": [
+          "called"
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "temporary_root_removed": true,
+        "stdout": "__COMPLETION_STATUS__0\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "case_count_valid": true,
+  "overall_pass": true
+}
