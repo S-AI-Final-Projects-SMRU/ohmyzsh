@@ -1,0 +1,291 @@
+{
+  "tool_versions": {
+    "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "native_check": {
+    "command": "zsh -n plugins/zoxide/zoxide.plugin.zsh",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "documented_example": {
+    "heading": "## Complete example",
+    "commands": [
+      "mkdir -p \"$HOME/Projects/Demo Project\"",
+      "zoxide add \"$HOME/Projects/Demo Project\"",
+      "z demo",
+      "pwd"
+    ]
+  },
+  "cases": [
+    {
+      "name": "executes_documented_register_jump_and_pwd_example",
+      "kind": "ordinary_success",
+      "passed": true,
+      "input": {
+        "documented_commands": [
+          "mkdir -p \"$HOME/Projects/Demo Project\"",
+          "zoxide add \"$HOME/Projects/Demo Project\"",
+          "z demo",
+          "pwd"
+        ],
+        "test_unknown_query": false,
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/work dir",
+        "target_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project"
+      },
+      "expected": {
+        "argv_calls": [
+          [
+            "zoxide",
+            "init",
+            "--cmd",
+            "z",
+            "zsh"
+          ],
+          [
+            "mkdir",
+            "-p",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project"
+          ],
+          [
+            "zoxide",
+            "add",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project"
+          ],
+          [
+            "zoxide",
+            "query",
+            "--",
+            "demo"
+          ]
+        ],
+        "stdout": [
+          "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project"
+        ],
+        "example_exit_status": 0,
+        "example_pwd": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project",
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "database_before": null,
+        "database_after": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project\n",
+        "unknown_query_exit_status": null,
+        "unknown_query_pwd_unchanged": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project"
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "argv_calls": [
+          [
+            "zoxide",
+            "init",
+            "--cmd",
+            "z",
+            "zsh"
+          ],
+          [
+            "mkdir",
+            "-p",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project"
+          ],
+          [
+            "zoxide",
+            "add",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project"
+          ],
+          [
+            "zoxide",
+            "query",
+            "--",
+            "demo"
+          ]
+        ],
+        "stdout": [
+          "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project"
+        ],
+        "example_exit_status": "0",
+        "example_pwd": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project",
+        "unknown_query_exit_status": null,
+        "unknown_query_pwd": null,
+        "unknown_query_pwd_before": null,
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "target_directory_exists": true,
+        "database_before": null,
+        "database_after": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-8g8uytb5/local home/Projects/Demo Project\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "unknown_query_fails_without_changing_directory",
+      "kind": "documented_failure_edge",
+      "passed": true,
+      "input": {
+        "documented_commands": [
+          "mkdir -p \"$HOME/Projects/Demo Project\"",
+          "zoxide add \"$HOME/Projects/Demo Project\"",
+          "z demo",
+          "pwd"
+        ],
+        "test_unknown_query": true,
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/work dir",
+        "target_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project"
+      },
+      "expected": {
+        "argv_calls": [
+          [
+            "zoxide",
+            "init",
+            "--cmd",
+            "z",
+            "zsh"
+          ],
+          [
+            "mkdir",
+            "-p",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project"
+          ],
+          [
+            "zoxide",
+            "add",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project"
+          ],
+          [
+            "zoxide",
+            "query",
+            "--",
+            "demo"
+          ],
+          [
+            "zoxide",
+            "query",
+            "--",
+            "no-such-location"
+          ]
+        ],
+        "stdout": [
+          "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project"
+        ],
+        "example_exit_status": 0,
+        "example_pwd": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project",
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "database_before": null,
+        "database_after": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project\n",
+        "unknown_query_exit_status": "1",
+        "unknown_query_pwd_unchanged": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project"
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "argv_calls": [
+          [
+            "zoxide",
+            "init",
+            "--cmd",
+            "z",
+            "zsh"
+          ],
+          [
+            "mkdir",
+            "-p",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project"
+          ],
+          [
+            "zoxide",
+            "add",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project"
+          ],
+          [
+            "zoxide",
+            "query",
+            "--",
+            "demo"
+          ],
+          [
+            "zoxide",
+            "query",
+            "--",
+            "no-such-location"
+          ]
+        ],
+        "stdout": [
+          "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project"
+        ],
+        "example_exit_status": "0",
+        "example_pwd": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project",
+        "unknown_query_exit_status": "1",
+        "unknown_query_pwd": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project",
+        "unknown_query_pwd_before": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project",
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "target_directory_exists": true,
+        "database_before": null,
+        "database_after": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-example-yigh5x2w/local home/Projects/Demo Project\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "missing_zoxide_emits_install_guidance_without_state_changes",
+      "kind": "missing_dependency_edge",
+      "passed": true,
+      "input": {
+        "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-missing-p5ao8a1b/empty-bin",
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-missing-p5ao8a1b/work"
+      },
+      "expected": {
+        "argv_calls": [],
+        "exit_status": 0,
+        "stdout": [
+          "[oh-my-zsh] zoxide not found, please install it from https://github.com/ajeetdsouza/zoxide",
+          "__PWD__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-missing-p5ao8a1b/work",
+          "__Z_FUNCTION__0"
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "cache_files": {},
+        "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-missing-p5ao8a1b/work"
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "argv_calls": [],
+        "stdout": [
+          "[oh-my-zsh] zoxide not found, please install it from https://github.com/ajeetdsouza/zoxide",
+          "__PWD__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-missing-p5ao8a1b/work",
+          "__Z_FUNCTION__0"
+        ],
+        "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/zoxide-missing-p5ao8a1b/work",
+        "z_function_defined": false,
+        "stderr": "",
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "cache_files": {}
+      }
+    }
+  ],
+  "case_count_valid": true,
+  "overall_pass": true
+}
