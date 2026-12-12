@@ -1,0 +1,130 @@
+{
+  "tool_versions": {
+    "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "native_check": {
+    "command": "zsh -n plugins/asdf/asdf.plugin.zsh",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "name": "missing_asdf_leaves_local_shell_and_files_unchanged",
+      "kind": "missing_dependency_edge",
+      "passed": true,
+      "input": {
+        "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-missing-6m8tgnoj/empty-bin",
+        "ASDF_DATA_DIR": "unset",
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-missing-6m8tgnoj/work dir",
+        "UNRELATED_VAR": "keep-unrelated"
+      },
+      "expected": {
+        "process_exit_status": 0,
+        "asdf_available": false,
+        "before_files": {
+          "keep.txt": "unchanged\n"
+        },
+        "after_files": {
+          "keep.txt": "unchanged\n"
+        },
+        "cache_files": {},
+        "state": {
+          "ASDF_DATA_DIR": null,
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-missing-6m8tgnoj/empty-bin",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-missing-6m8tgnoj/work dir",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "asdf_available": false,
+        "stdout": "__STATE__unset|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-missing-6m8tgnoj/empty-bin|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-missing-6m8tgnoj/work dir|keep-unrelated\n__HAS_ASDF__0\n",
+        "stderr": "",
+        "before_files": {
+          "keep.txt": "unchanged\n"
+        },
+        "after_files": {
+          "keep.txt": "unchanged\n"
+        },
+        "cache_files": {},
+        "state_line": "unset|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-missing-6m8tgnoj/empty-bin|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-missing-6m8tgnoj/work dir|keep-unrelated"
+      }
+    },
+    {
+      "name": "asdf_initialization_sets_local_shims_and_caches_completion",
+      "kind": "ordinary_success",
+      "passed": true,
+      "input": {
+        "ASDF_DATA_DIR": "unset (defaults under temporary HOME)",
+        "ZSH_CACHE_DIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local cache",
+        "initial_path": [
+          "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/bin",
+          "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/other path",
+          "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local home/.asdf/shims",
+          "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/other path",
+          "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local home/.asdf/shims"
+        ],
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/work dir",
+        "stub_argv_response": "# fixture asdf completion\\n_asdf() { :; }"
+      },
+      "expected": {
+        "process_exit_status": 0,
+        "calls": [
+          [
+            "completion",
+            "zsh"
+          ]
+        ],
+        "completion_file": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local cache/completions/_asdf",
+        "completion_content": "# fixture asdf completion\n_asdf() { :; }\n",
+        "before_files": {
+          "keep.txt": "unchanged\n"
+        },
+        "after_files": {
+          "keep.txt": "unchanged\n"
+        },
+        "cache_before": {},
+        "state": {
+          "ASDF_DATA_DIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local home/.asdf",
+          "PATH": [
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local home/.asdf/shims",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/bin",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/other path",
+            "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/other path"
+          ],
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/work dir",
+          "UNRELATED_VAR": "keep-unrelated"
+        }
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "calls": [
+          [
+            "completion",
+            "zsh"
+          ]
+        ],
+        "completion_path": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local cache/completions/_asdf",
+        "completion_content": "# fixture asdf completion\n_asdf() { :; }\n",
+        "before_files": {
+          "keep.txt": "unchanged\n"
+        },
+        "after_files": {
+          "keep.txt": "unchanged\n"
+        },
+        "cache_before": {},
+        "cache_after": {
+          "completions/_asdf": "# fixture asdf completion\n_asdf() { :; }\n"
+        },
+        "state_line": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local home/.asdf|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local home/.asdf/shims,/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/bin,/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/other path,/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/other path|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/work dir|keep-unrelated",
+        "stdout": "__STATE__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local home/.asdf|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local home/.asdf/shims,/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/bin,/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/other path,/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/other path|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/work dir|keep-unrelated\n__CACHE__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/asdf-success-39b_0wmh/local cache/completions/_asdf\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "case_count_valid": true,
+  "overall_pass": true
+}

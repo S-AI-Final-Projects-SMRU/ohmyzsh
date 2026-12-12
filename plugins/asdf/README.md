@@ -11,6 +11,12 @@ Adds integration with [asdf](https://github.com/asdf-vm/asdf), the extendable ve
 plugins=(asdf)
 ```
 
+When loaded, the plugin adds `$ASDF_DATA_DIR/shims` to the front of `PATH`
+(`$ASDF_DATA_DIR` defaults to `$HOME/.asdf`). It generates and caches Zsh
+completion in `$ZSH_CACHE_DIR/completions/_asdf` by running `asdf completion
+zsh` when that cache file is missing. Both data and cache paths can be set
+before loading the plugin.
+
 ## Usage
 
 Refer to the [asdf plugin documentation](https://asdf-vm.com/guide/getting-started.html#_4-install-a-plugin) for information on how to add a plugin and install the many runtime versions for it.
