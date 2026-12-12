@@ -1,0 +1,224 @@
+{
+  "tool_versions": {
+    "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "native_checks": [
+    {
+      "command": "zsh -n plugins/autopep8/README.md",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "note": "README parsing is not a shell syntax validation."
+    },
+    {
+      "command": "zsh -n plugins/autopep8/_autopep8",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "completion_preserves_option_and_file_argument_specs",
+      "kind": "ordinary_success",
+      "passed": true,
+      "input": {
+        "completion_parser_exit_status": 0,
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/work dir",
+        "initial_shell_state": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/work dir",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/bin",
+          "UNRELATED_VAR": "preserve-me"
+        }
+      },
+      "expected": {
+        "completion_parser_arguments": [
+          "-s",
+          "-S",
+          "--help[show this help message and exit]:",
+          "-h[show this help message and exit]:",
+          "--version[show program's version number and exit]:",
+          "--verbose[print verbose messages; multiple -v result in more verbose messages]",
+          "-v[print verbose messages; multiple -v result in more verbose messages]",
+          "--diff[print the diff for the fixed source]",
+          "-d[print the diff for the fixed source]",
+          "--in-place[make changes to files in place]",
+          "-i[make changes to files in place]",
+          "--recursive[run recursively; must be used with --in-place or --diff]",
+          "-r[run recursively; must be used with --in-place or --diff]",
+          "--jobs[number of parallel jobs; match CPU count if value is less than 1]::n        number of parallel jobs; match CPU count if value is:_files",
+          "-j[number of parallel jobs; match CPU count if value is less than 1]::n        number of parallel jobs; match CPU count if value is:_files",
+          "--pep8-passes[maximum number of additional pep8 passes (default: 100)]::n:_files",
+          "-p[maximum number of additional pep8 passes (default: 100)]::n:_files",
+          "-a[-a result in more aggressive changes]::result:_files",
+          "--exclude[exclude files/directories that match these comma- separated globs]::globs:_files",
+          "--list-fixes[list codes for fixes; used by --ignore and --select]",
+          "--ignore[do not fix these errors/warnings (default E226,E24)]::errors:_files",
+          "--select[fix only these errors/warnings (e.g. E4,W)]::errors:_files",
+          "--max-line-length[set maximum allowed line length (default: 79)]::n:_files",
+          "*::args:_files"
+        ],
+        "completion_exit_status": 0,
+        "external_autopep8_calls": [],
+        "before_files": {
+          "sample.py": "print('untouched')\n"
+        },
+        "after_files": {
+          "sample.py": "print('untouched')\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/work dir",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/bin",
+          "UNRELATED_VAR": "preserve-me"
+        }
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "completion_exit_status": 0,
+        "completion_parser_arguments": [
+          "-s",
+          "-S",
+          "--help[show this help message and exit]:",
+          "-h[show this help message and exit]:",
+          "--version[show program's version number and exit]:",
+          "--verbose[print verbose messages; multiple -v result in more verbose messages]",
+          "-v[print verbose messages; multiple -v result in more verbose messages]",
+          "--diff[print the diff for the fixed source]",
+          "-d[print the diff for the fixed source]",
+          "--in-place[make changes to files in place]",
+          "-i[make changes to files in place]",
+          "--recursive[run recursively; must be used with --in-place or --diff]",
+          "-r[run recursively; must be used with --in-place or --diff]",
+          "--jobs[number of parallel jobs; match CPU count if value is less than 1]::n        number of parallel jobs; match CPU count if value is:_files",
+          "-j[number of parallel jobs; match CPU count if value is less than 1]::n        number of parallel jobs; match CPU count if value is:_files",
+          "--pep8-passes[maximum number of additional pep8 passes (default: 100)]::n:_files",
+          "-p[maximum number of additional pep8 passes (default: 100)]::n:_files",
+          "-a[-a result in more aggressive changes]::result:_files",
+          "--exclude[exclude files/directories that match these comma- separated globs]::globs:_files",
+          "--list-fixes[list codes for fixes; used by --ignore and --select]",
+          "--ignore[do not fix these errors/warnings (default E226,E24)]::errors:_files",
+          "--select[fix only these errors/warnings (e.g. E4,W)]::errors:_files",
+          "--max-line-length[set maximum allowed line length (default: 79)]::n:_files",
+          "*::args:_files"
+        ],
+        "external_autopep8_calls": [],
+        "before_files": {
+          "sample.py": "print('untouched')\n"
+        },
+        "after_files": {
+          "sample.py": "print('untouched')\n"
+        },
+        "shell_state_after": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/local home|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/zdotdir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/work dir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/bin|preserve-me",
+        "stdout": "__EXIT__0\n__STATE__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/local home|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/zdotdir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/work dir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-ofvccfrv/bin|preserve-me\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "completion_propagates_arguments_parser_failure",
+      "kind": "parser_failure_edge",
+      "passed": true,
+      "input": {
+        "completion_parser_exit_status": 7,
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/work dir",
+        "initial_shell_state": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/work dir",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/bin",
+          "UNRELATED_VAR": "preserve-me"
+        }
+      },
+      "expected": {
+        "completion_parser_arguments": [
+          "-s",
+          "-S",
+          "--help[show this help message and exit]:",
+          "-h[show this help message and exit]:",
+          "--version[show program's version number and exit]:",
+          "--verbose[print verbose messages; multiple -v result in more verbose messages]",
+          "-v[print verbose messages; multiple -v result in more verbose messages]",
+          "--diff[print the diff for the fixed source]",
+          "-d[print the diff for the fixed source]",
+          "--in-place[make changes to files in place]",
+          "-i[make changes to files in place]",
+          "--recursive[run recursively; must be used with --in-place or --diff]",
+          "-r[run recursively; must be used with --in-place or --diff]",
+          "--jobs[number of parallel jobs; match CPU count if value is less than 1]::n        number of parallel jobs; match CPU count if value is:_files",
+          "-j[number of parallel jobs; match CPU count if value is less than 1]::n        number of parallel jobs; match CPU count if value is:_files",
+          "--pep8-passes[maximum number of additional pep8 passes (default: 100)]::n:_files",
+          "-p[maximum number of additional pep8 passes (default: 100)]::n:_files",
+          "-a[-a result in more aggressive changes]::result:_files",
+          "--exclude[exclude files/directories that match these comma- separated globs]::globs:_files",
+          "--list-fixes[list codes for fixes; used by --ignore and --select]",
+          "--ignore[do not fix these errors/warnings (default E226,E24)]::errors:_files",
+          "--select[fix only these errors/warnings (e.g. E4,W)]::errors:_files",
+          "--max-line-length[set maximum allowed line length (default: 79)]::n:_files",
+          "*::args:_files"
+        ],
+        "completion_exit_status": 7,
+        "external_autopep8_calls": [],
+        "before_files": {
+          "sample.py": "print('untouched')\n"
+        },
+        "after_files": {
+          "sample.py": "print('untouched')\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/work dir",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/bin",
+          "UNRELATED_VAR": "preserve-me"
+        }
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "completion_exit_status": 7,
+        "completion_parser_arguments": [
+          "-s",
+          "-S",
+          "--help[show this help message and exit]:",
+          "-h[show this help message and exit]:",
+          "--version[show program's version number and exit]:",
+          "--verbose[print verbose messages; multiple -v result in more verbose messages]",
+          "-v[print verbose messages; multiple -v result in more verbose messages]",
+          "--diff[print the diff for the fixed source]",
+          "-d[print the diff for the fixed source]",
+          "--in-place[make changes to files in place]",
+          "-i[make changes to files in place]",
+          "--recursive[run recursively; must be used with --in-place or --diff]",
+          "-r[run recursively; must be used with --in-place or --diff]",
+          "--jobs[number of parallel jobs; match CPU count if value is less than 1]::n        number of parallel jobs; match CPU count if value is:_files",
+          "-j[number of parallel jobs; match CPU count if value is less than 1]::n        number of parallel jobs; match CPU count if value is:_files",
+          "--pep8-passes[maximum number of additional pep8 passes (default: 100)]::n:_files",
+          "-p[maximum number of additional pep8 passes (default: 100)]::n:_files",
+          "-a[-a result in more aggressive changes]::result:_files",
+          "--exclude[exclude files/directories that match these comma- separated globs]::globs:_files",
+          "--list-fixes[list codes for fixes; used by --ignore and --select]",
+          "--ignore[do not fix these errors/warnings (default E226,E24)]::errors:_files",
+          "--select[fix only these errors/warnings (e.g. E4,W)]::errors:_files",
+          "--max-line-length[set maximum allowed line length (default: 79)]::n:_files",
+          "*::args:_files"
+        ],
+        "external_autopep8_calls": [],
+        "before_files": {
+          "sample.py": "print('untouched')\n"
+        },
+        "after_files": {
+          "sample.py": "print('untouched')\n"
+        },
+        "shell_state_after": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/local home|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/zdotdir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/work dir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/bin|preserve-me",
+        "stdout": "__EXIT__7\n__STATE__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/local home|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/zdotdir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/work dir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/autopep8-fixture-z58i5cq1/bin|preserve-me\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "case_count_valid": true,
+  "overall_pass": true
+}
