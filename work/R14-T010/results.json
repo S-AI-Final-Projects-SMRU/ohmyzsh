@@ -1,0 +1,477 @@
+{
+  "tool_versions": {
+    "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  },
+  "native_check": {
+    "command": "zsh -n plugins/tldr/tldr.plugin.zsh",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "mutation": {
+    "original_condition": "[[ \"$BUFFER\" = tldr\\ * ]] && return",
+    "mutated_condition": "[[ \"$BUFFER\" != tldr\\ * ]] && return",
+    "mutation_written_only_to_temporary_directory": true,
+    "mutant_fixture": {
+      "name": "inverted_already_tldr_guard_is_rejected_by_valid_command",
+      "passed": true,
+      "input": {
+        "BUFFER": "git status --short",
+        "history_buffer": "",
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/working directory"
+      },
+      "expected": {
+        "BUFFER": "tldr git",
+        "widget_exit_status": 0,
+        "tldr_argv": [
+          {
+            "argv": [
+              "git"
+            ],
+            "exit_status": 0
+          }
+        ],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ],
+          [
+            "end-of-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/bin",
+          "UNRELATED_VAR": "keep"
+        }
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "BUFFER": "git status --short",
+        "widget_exit_status": "0",
+        "execution_exit_status": "not-run",
+        "tldr_argv": [],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/bin",
+          "UNRELATED_VAR": "keep"
+        },
+        "stdout": "__BEFORE__git status --short\n__BUFFER__git status --short\n__WIDGET_STATUS__0\n__EXECUTION_STATUS__not-run\n__STATE__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/local home|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/zdotdir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/working directory|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/bin|keep\n",
+        "stderr": "",
+        "temporary_root_removed": true,
+        "mutant_temporary_root_removed": true
+      },
+      "kind": "temporary_mutation_rejection"
+    },
+    "rejected_by_valid_input": true
+  },
+  "cases": [
+    {
+      "name": "transforms_command_line_to_tldr_lookup",
+      "passed": true,
+      "input": {
+        "BUFFER": "git status --short",
+        "history_buffer": "",
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/working directory"
+      },
+      "expected": {
+        "BUFFER": "tldr git",
+        "widget_exit_status": 0,
+        "tldr_argv": [
+          {
+            "argv": [
+              "git"
+            ],
+            "exit_status": 0
+          }
+        ],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ],
+          [
+            "end-of-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/bin",
+          "UNRELATED_VAR": "keep"
+        }
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "BUFFER": "tldr git",
+        "widget_exit_status": "0",
+        "execution_exit_status": "0",
+        "tldr_argv": [
+          {
+            "argv": [
+              "git"
+            ],
+            "exit_status": 0
+          }
+        ],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ],
+          [
+            "end-of-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/bin",
+          "UNRELATED_VAR": "keep"
+        },
+        "stdout": "__BEFORE__git status --short\n__BUFFER__tldr git\n__WIDGET_STATUS__0\n__EXECUTION_STATUS__0\n__STATE__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/local home|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/zdotdir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/working directory|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-4uejf7mq/bin|keep\n",
+        "stderr": "",
+        "temporary_root_removed": true
+      }
+    },
+    {
+      "name": "leaves_existing_tldr_line_unchanged",
+      "passed": true,
+      "input": {
+        "BUFFER": "tldr git",
+        "history_buffer": "",
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/working directory"
+      },
+      "expected": {
+        "BUFFER": "tldr git",
+        "widget_exit_status": 0,
+        "tldr_argv": [
+          {
+            "argv": [
+              "git"
+            ],
+            "exit_status": 0
+          }
+        ],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/bin",
+          "UNRELATED_VAR": "keep"
+        }
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "BUFFER": "tldr git",
+        "widget_exit_status": "0",
+        "execution_exit_status": "0",
+        "tldr_argv": [
+          {
+            "argv": [
+              "git"
+            ],
+            "exit_status": 0
+          }
+        ],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/bin",
+          "UNRELATED_VAR": "keep"
+        },
+        "stdout": "__BEFORE__tldr git\n__BUFFER__tldr git\n__WIDGET_STATUS__0\n__EXECUTION_STATUS__0\n__STATE__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/local home|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/zdotdir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/working directory|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-jm0fprz8/bin|keep\n",
+        "stderr": "",
+        "temporary_root_removed": true
+      }
+    },
+    {
+      "name": "uses_history_when_buffer_is_empty",
+      "passed": true,
+      "input": {
+        "BUFFER": "",
+        "history_buffer": "git status --short",
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/working directory"
+      },
+      "expected": {
+        "BUFFER": "tldr git",
+        "widget_exit_status": 0,
+        "tldr_argv": [
+          {
+            "argv": [
+              "git"
+            ],
+            "exit_status": 0
+          }
+        ],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ],
+          [
+            "up-history"
+          ],
+          [
+            "end-of-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/bin",
+          "UNRELATED_VAR": "keep"
+        }
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "BUFFER": "tldr git",
+        "widget_exit_status": "0",
+        "execution_exit_status": "0",
+        "tldr_argv": [
+          {
+            "argv": [
+              "git"
+            ],
+            "exit_status": 0
+          }
+        ],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ],
+          [
+            "up-history"
+          ],
+          [
+            "end-of-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/bin",
+          "UNRELATED_VAR": "keep"
+        },
+        "stdout": "__BEFORE__\n__BUFFER__tldr git\n__WIDGET_STATUS__0\n__EXECUTION_STATUS__0\n__STATE__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/local home|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/zdotdir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/working directory|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-7u2ogran/bin|keep\n",
+        "stderr": "",
+        "temporary_root_removed": true
+      }
+    },
+    {
+      "name": "inverted_already_tldr_guard_is_rejected_by_valid_command",
+      "passed": true,
+      "input": {
+        "BUFFER": "git status --short",
+        "history_buffer": "",
+        "working_directory": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/working directory"
+      },
+      "expected": {
+        "BUFFER": "tldr git",
+        "widget_exit_status": 0,
+        "tldr_argv": [
+          {
+            "argv": [
+              "git"
+            ],
+            "exit_status": 0
+          }
+        ],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ],
+          [
+            "end-of-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/bin",
+          "UNRELATED_VAR": "keep"
+        }
+      },
+      "actual": {
+        "process_exit_status": 0,
+        "BUFFER": "git status --short",
+        "widget_exit_status": "0",
+        "execution_exit_status": "not-run",
+        "tldr_argv": [],
+        "zle_calls": [
+          [
+            "-N",
+            "tldr-command-line"
+          ]
+        ],
+        "bindkey_calls": [
+          [
+            "\\etldr",
+            "tldr-command-line"
+          ]
+        ],
+        "files_before": {
+          "keep.txt": "unchanged\n"
+        },
+        "files_after": {
+          "keep.txt": "unchanged\n"
+        },
+        "shell_state_after": {
+          "HOME": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/local home",
+          "ZDOTDIR": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/zdotdir",
+          "PWD": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/working directory",
+          "PATH": "/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/bin",
+          "UNRELATED_VAR": "keep"
+        },
+        "stdout": "__BEFORE__git status --short\n__BUFFER__git status --short\n__WIDGET_STATUS__0\n__EXECUTION_STATUS__not-run\n__STATE__/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/local home|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/zdotdir|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/working directory|/var/folders/7f/4s4rmb3x05bgyzc4wxn8k53r0000gn/T/tldr-widget-lrlc2umk/bin|keep\n",
+        "stderr": "",
+        "temporary_root_removed": true,
+        "mutant_temporary_root_removed": true
+      },
+      "kind": "temporary_mutation_rejection"
+    }
+  ],
+  "case_count_valid": true,
+  "overall_pass": true
+}

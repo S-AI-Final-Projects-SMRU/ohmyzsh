@@ -16,3 +16,7 @@ plugins=(... tldr)
 
 ## Note
 You also need to install ```tldr```.
+
+The shortcut looks up the first word of the current command line. If the line
+already starts with `tldr `, it is left unchanged; if the line is empty, the
+previous history entry is recalled first.
