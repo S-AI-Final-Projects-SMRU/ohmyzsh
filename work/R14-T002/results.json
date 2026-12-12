@@ -1,0 +1,601 @@
+{
+  "task": "R14-T002",
+  "item": "plugins/nvm",
+  "tool_versions": {
+    "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "git_branch": "R14-T002",
+    "git_head": "44a5decbc48c4f1885c754eb2044d09a466e4187"
+  },
+  "native_checks": {
+    "zsh_n_plugin": {
+      "command": "zsh -n plugins/nvm/nvm.plugin.zsh",
+      "exit_status": 0,
+      "stderr": ""
+    },
+    "zsh_n_test": {
+      "command": "zsh -n plugins/nvm/tests/nvm.test.zsh",
+      "exit_status": 0,
+      "stderr": ""
+    },
+    "fixture_suite": {
+      "command": "zsh -df plugins/nvm/tests/nvm.test.zsh",
+      "exit_status": 0,
+      "tests_count": 10,
+      "failures_count": 0,
+      "stdout": "PASS: missing NVM_DIR returns cleanly without defining nvm or lazy wrappers\nPASS: already-defined nvm skips sourcing nvm.sh and preserves existing function\nPASS: eager init sources nvm.sh, registers completion and cleans up setup helpers\nPASS: eager init sources nvm.sh and bash_completion with empty ZSH_VERSION\nPASS: lazy mode defers sourcing until _omz_nvm_load and unfunctions wrappers\nPASS: lazy-loaded node and nvm preserve exact quoted arguments\nPASS: optional lazy-cmd and autoload+silent-autoload register wrappers and chpwd hook\nPASS: optional lazy-cmd forwards quoted arguments and autoload passes --silent\nPASS: lazy-cmd without lazy=yes and silent-autoload without autoload=yes have no effect\nPASS: lazy-cmd for missing binary lazy-loads nvm then returns 127\n10 tests, 0 failures\n",
+      "stderr": ""
+    }
+  },
+  "contract_cases": [
+    {
+      "name": "minimum_lazy_load_zero_args",
+      "kind": "minimum_accepted",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "create_nvm": true,
+        "zstyle_lines": [
+          "zstyle ':omz:plugins:nvm' lazy yes"
+        ],
+        "action_lines": [
+          "_omz_nvm_load"
+        ],
+        "stub_commands": []
+      },
+      "expected": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr_nonempty": false,
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "0",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": "",
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "before_files": [],
+        "after_files": [],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "0",
+          "CHPWD_HOOK": "",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      }
+    },
+    {
+      "name": "minimum_lazy_node_quoted_args",
+      "kind": "minimum_accepted",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "create_nvm": true,
+        "zstyle_lines": [
+          "zstyle ':omz:plugins:nvm' lazy yes"
+        ],
+        "action_lines": [
+          "node -e \"console.log(1)\" \"arg with spaces\" \"it's ok\""
+        ],
+        "stub_commands": [
+          "node"
+        ]
+      },
+      "expected": {
+        "exit_status": 0,
+        "stdout": "node-ok\n",
+        "stderr_nonempty": false,
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "node",
+            "argv": [
+              "-e",
+              "console.log(1)",
+              "arg with spaces",
+              "it's ok"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "node-ok\n",
+        "stderr": "",
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "node",
+            "argv": [
+              "-e",
+              "console.log(1)",
+              "arg with spaces",
+              "it's ok"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "before_files": [],
+        "after_files": [],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "0",
+          "CHPWD_HOOK": "",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      }
+    },
+    {
+      "name": "optional_lazy_cmd_custom_command",
+      "kind": "optional_argument",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "create_nvm": true,
+        "zstyle_lines": [
+          "zstyle ':omz:plugins:nvm' lazy yes",
+          "zstyle ':omz:plugins:nvm' lazy-cmd eslint prettier"
+        ],
+        "action_lines": [
+          "eslint --config \"my config.json\""
+        ],
+        "stub_commands": [
+          "eslint"
+        ]
+      },
+      "expected": {
+        "exit_status": 0,
+        "stdout": "eslint-ok\n",
+        "stderr_nonempty": false,
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "eslint",
+            "argv": [
+              "--config",
+              "my config.json"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "eslint-ok\n",
+        "stderr": "",
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "eslint",
+            "argv": [
+              "--config",
+              "my config.json"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "before_files": [],
+        "after_files": [],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "0",
+          "CHPWD_HOOK": "",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      }
+    },
+    {
+      "name": "optional_autoload_and_silent_autoload",
+      "kind": "optional_argument",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "create_nvm": true,
+        "zstyle_lines": [
+          "zstyle ':omz:plugins:nvm' autoload yes",
+          "zstyle ':omz:plugins:nvm' silent-autoload yes"
+        ],
+        "action_lines": [],
+        "stub_commands": []
+      },
+      "expected": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr_nonempty": false,
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "nvm",
+            "argv": [
+              "version",
+              "v20.11.0"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "nvm",
+            "argv": [
+              "version"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "nvm",
+            "argv": [
+              "use",
+              "--silent"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LOAD_NVMRC": "1",
+          "CHPWD_HOOK": "1",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": "",
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "nvm",
+            "argv": [
+              "version",
+              "v20.11.0"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "nvm",
+            "argv": [
+              "version"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "nvm",
+            "argv": [
+              "use",
+              "--silent"
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "before_files": [
+          ".nvmrc"
+        ],
+        "after_files": [
+          ".nvmrc"
+        ],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "1",
+          "CHPWD_HOOK": "1",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      }
+    },
+    {
+      "name": "invalid_missing_nvm_dir_state",
+      "kind": "invalid_or_missing_state",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "create_nvm": false,
+        "zstyle_lines": [
+          "zstyle ':omz:plugins:nvm' lazy yes"
+        ],
+        "action_lines": [],
+        "stub_commands": []
+      },
+      "expected": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr_nonempty": false,
+        "calls": [],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "0",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "0"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": "",
+        "calls": [],
+        "before_files": [],
+        "after_files": [],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "0",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "0",
+          "CHPWD_HOOK": "",
+          "COMP_NVM": ""
+        }
+      }
+    },
+    {
+      "name": "invalid_lazy_cmd_without_lazy_yes",
+      "kind": "invalid_or_missing_state",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "create_nvm": true,
+        "zstyle_lines": [
+          "zstyle ':omz:plugins:nvm' lazy-cmd eslint",
+          "zstyle ':omz:plugins:nvm' silent-autoload yes"
+        ],
+        "action_lines": [],
+        "stub_commands": []
+      },
+      "expected": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr_nonempty": false,
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "0"
+        }
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": "",
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "before_files": [],
+        "after_files": [],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "0",
+          "CHPWD_HOOK": "",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      }
+    },
+    {
+      "name": "invalid_lazy_cmd_missing_binary_127",
+      "kind": "invalid_or_missing_state",
+      "passed": true,
+      "failures": [],
+      "input": {
+        "create_nvm": true,
+        "zstyle_lines": [
+          "zstyle ':omz:plugins:nvm' lazy yes",
+          "zstyle ':omz:plugins:nvm' lazy-cmd missing_custom_tool"
+        ],
+        "action_lines": [
+          "missing_custom_tool --flag"
+        ],
+        "stub_commands": []
+      },
+      "expected": {
+        "exit_status": 127,
+        "stdout": "",
+        "stderr_nonempty": true,
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0"
+        }
+      },
+      "actual": {
+        "exit_status": 127,
+        "stdout": "",
+        "stderr": "missing_custom_tool:11: command not found: missing_custom_tool\n",
+        "calls": [
+          {
+            "cmd": "source_nvm.sh",
+            "argv": [],
+            "cwd": "<PROJECT_DIR>"
+          },
+          {
+            "cmd": "source_bash_completion",
+            "argv": [
+              ""
+            ],
+            "cwd": "<PROJECT_DIR>"
+          }
+        ],
+        "before_files": [],
+        "after_files": [],
+        "shell_state": {
+          "PWD_MATCH": "1",
+          "PATH_MATCH": "1",
+          "FN_NVM": "1",
+          "FN_LAZY_LOAD": "0",
+          "FN_LOAD_NVMRC": "0",
+          "CHPWD_HOOK": "",
+          "COMP_NVM": "_bash_complete -F _mock_nvm_comp"
+        }
+      }
+    }
+  ],
+  "repo_tracked_state_unchanged": true,
+  "overall_passed": true
+}
