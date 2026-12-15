@@ -9,6 +9,9 @@ To use it, add `rails` to the plugins array in your zshrc file:
 plugins=(... rails)
 ```
 
+In legacy apps with `script/server` but no `script/rails`, running `rails` without a
+subcommand prints an error and exits with status 1.
+
 ## List of Aliases
 
 ### Rails aliases
